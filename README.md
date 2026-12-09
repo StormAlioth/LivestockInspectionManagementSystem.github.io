@@ -259,31 +259,3 @@ git push -u origin main
 
 If the folder is already a Git repository, check `git remote -v` before adding `origin` again.
 
-## 8. Invite teammates
-
-On the repository page, open **Settings → Collaborators** (or **Collaborators and teams**) and invite each teammate's GitHub account. They must accept the invitation before cloning a private repository.
-
-Teammates can get the project with:
-
-```bash
-git clone https://github.com/<YOUR-GITHUB-USERNAME>/SharedLims.git
-cd SharedLims
-```
-
-They should then follow sections 2–5 above on their own computers. Each developer must create their own `.env` files, application key and local database credentials.
-
-To get later changes:
-
-```bash
-git pull origin main
-```
-
-To submit their own changes, teammates should create a branch, commit their work and open a Pull Request so changes can be reviewed before merging into `main`.
-
-## Important security rules
-
-- Never commit `.env` files, API keys, database passwords, Laravel application keys, or other credentials.
-- Do not upload the original populated `lims.sql` database dump. The included `Database/lims_schema.sql` is intentionally schema-only.
-- Do not upload `storage/app/private` uploads, local sessions, logs, `database/database.sqlite`, `vendor/`, or `node_modules/`.
-- A private GitHub repository limits who can view the code, but it is not a secure place to store passwords or private personal data.
-- If a secret is accidentally pushed, removing the file in a later commit is not enough: revoke/rotate the exposed credential and remove the secret from Git history before making the repository public or sharing it further.

@@ -1,0 +1,15 @@
+import api from './client'
+
+export const listVaccineTypes   = (species) => api.get('/api/vaccine-types', { params: species ? { species } : {} }).then((r) => r.data.data)
+export const getVaccinationSummary = (params) => api.get('/api/vaccinations/summary', { params }).then((r) => r.data.summary)
+export const listBoosterStatus  = (params) => api.get('/api/vaccinations/status', { params }).then((r) => r.data)
+export const listAppointments   = (params) => api.get('/api/vaccinations/appointments', { params }).then((r) => r.data)
+export const listUpcoming       = (params) => api.get('/api/vaccinations/appointments/upcoming', { params }).then((r) => r.data.data)
+export const getCalendar        = (month, params) => api.get('/api/vaccinations/appointments/calendar', { params: { month, ...params } }).then((r) => r.data.data)
+export const requestAppointment = (payload) => api.post('/api/vaccinations/appointments', payload).then((r) => r.data.appointment)
+export const rescheduleAppointment = (id, payload) => api.patch(`/api/vaccinations/appointments/${id}`, payload).then((r) => r.data.appointment)
+export const cancelAppointment  = (id) => api.post(`/api/vaccinations/appointments/${id}/cancel`).then((r) => r.data.appointment)
+export const approveAppointment = (id, payload) => api.post(`/api/vaccinations/appointments/${id}/approve`, payload).then((r) => r.data.appointment)
+export const rejectAppointment  = (id, payload) => api.post(`/api/vaccinations/appointments/${id}/reject`, payload).then((r) => r.data.appointment)
+export const recordVaccination  = (animalId, payload) => api.post(`/api/livestock/${animalId}/vaccinations`, payload).then((r) => r.data)
+export const getAnimalVaccinations = (animalId) => api.get(`/api/livestock/${animalId}/vaccinations`).then((r) => r.data.data)

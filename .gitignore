@@ -1,0 +1,30 @@
+# Environment files and local secrets (keep only example templates)
+.env
+.env.*
+**/.env
+**/.env.*
+!/.env.example
+!**/.env.example
+
+# Dependencies and generated frontend output
+**/node_modules/
+**/vendor/
+**/dist/
+**/dist-ssr/
+
+# Local databases and runtime state
+/lims-backend/database/database.sqlite
+/lims-backend/bootstrap/cache/*.php
+/lims-backend/storage/app/private/**
+/lims-backend/storage/framework/cache/data/**
+/lims-backend/storage/framework/sessions/**
+/lims-backend/storage/framework/views/*.php
+/lims-backend/storage/logs/*.log
+
+# Local developer files
+/lims-frontend/.env.lan
+**/.DS_Store
+**/Thumbs.db
+**/*.log
+.vscode/
+.idea/

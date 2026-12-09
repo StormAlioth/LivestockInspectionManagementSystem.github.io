@@ -235,27 +235,4 @@ npm run lint
 - `npm run build` creates the production frontend build in `dist/`.
 - `npm run lint` runs Oxlint.
 
-## 7. Upload this project to GitHub
-
-1. On GitHub, choose **New repository**.
-2. Name it `SharedLims` and add a short description, for example: `Livestock Information Management System — React, Laravel and MySQL`.
-3. Choose **Private** if this is a team/university project containing non-public source code.
-4. Create it without adding a README, `.gitignore`, or licence (this project already has a README and `.gitignore`).
-5. In a terminal opened in the local `SharedLims` project root, run:
-
-```bash
-git init -b main
-git add .
-git status
-```
-
-Review the staged files. Confirm that no `.env`, `.env.lan`, `vendor/`, `node_modules/`, local SQLite database, logs, private uploads, or populated database dump is staged. Then commit and push:
-
-```bash
-git commit -m "Initial commit: SharedLims project"
-git remote add origin https://github.com/<YOUR-GITHUB-USERNAME>/SharedLims.git
-git push -u origin main
-```
-
-If the folder is already a Git repository, check `git remote -v` before adding `origin` again.
 

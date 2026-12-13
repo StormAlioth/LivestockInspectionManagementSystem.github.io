@@ -88,6 +88,15 @@ copy .env.example .env
 php artisan key:generate
 php artisan config:clear
 ```
+*Fix for the failed to run composer install:
+Open C:\xampp\php\php.ini in Notepad. If it won't save, right-click Notepad and choose Run as administrator.
+Press Ctrl+F and search for extension=zip.
+You will see this line:
+;extension=zip
+Remove the semicolon so it reads:
+extension=zip
+The semicolon comments the line out.
+Save the file.
 
 Make sure Laravel's storage folders exist (Git does not keep empty folders):
 
